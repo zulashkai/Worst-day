@@ -28,12 +28,12 @@ body.photo #bg::after{content:"";position:absolute;inset:0;background:rgba(0,0,0
 #more{transition:opacity 2.5s;align-self:flex-start;max-width:100%}
 /* today */
 #today{background:#F2D4E0;color:#3a0a28}
-.hd{display:flex;align-items:center;justify-content:space-between}
-h1{margin:0;font-size:48px;font-weight:700}
-#date{font-size:24px;margin-bottom:6px;opacity:.85}
-#chip{display:none;background:#d81b78;color:#fff;padding:8px 14px;border-radius:20px;font-size:24px;font-weight:600}
+.hd{display:flex;align-items:center;justify-content:space-between}.tl{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}#bx{flex:1;min-width:0;display:flex;flex-direction:column}#rl div{font-size:24px;font-weight:700;padding:4px 0;color:#d81b78}
+h1{margin:0;font-size:32px;font-weight:700}
+#date{font-size:22px;opacity:.85}
+#chip{display:none;background:#d81b78;color:#fff;padding:8px 14px;border-radius:20px;font-size:22px;font-weight:600}
 .top{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;margin:8px 0 6px;position:relative}
-#bar{grid-column:1/4;margin:4px;height:88px;display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid #d81b78;border-radius:18px;padding:0 14px}
+#bar{grid-column:1/4;margin:8px;min-height:88px;display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid #d81b78;border-radius:18px;padding:6px 14px}
 #bar b{font-size:46px;color:#d81b78}
 input{width:100%;background:transparent;border:0;border-bottom:2px solid #d81b78;color:inherit;font:inherit;padding:10px 4px;outline:0}
 #bar input{border:0;font-size:28px}
@@ -45,7 +45,7 @@ input{width:100%;background:transparent;border:0;border-bottom:2px solid #d81b78
 #mid{flex:1;overflow-y:auto;touch-action:pan-y}
 #gw{position:relative}
 #grid{display:grid;grid-template-columns:repeat(4,1fr)}
-.tile{aspect-ratio:1;margin:4px;border-radius:18px;background:#fff;border:2.5px solid #d81b78;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;font-weight:600;padding:4px;overflow:hidden;position:relative;touch-action:none;user-select:none;-webkit-touch-callout:none;word-break:break-word;color:#4a0d33}
+.tile{aspect-ratio:1;margin:8px;border-radius:18px;background:#fff;border:2.5px solid #d81b78;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;font-weight:600;padding:4px;overflow:hidden;position:relative;touch-action:none;user-select:none;-webkit-touch-callout:none;word-break:break-word;color:#4a0d33}
 .tile i{position:absolute;right:7px;bottom:3px;font-size:15px;opacity:.7;font-style:normal}
 .tile em{position:absolute;left:5px;top:-3px;font-style:normal;font-size:42px;font-weight:900;color:#064e3b}
 .tile.done{background:#1FD6B0;border-color:#0fa88a}
@@ -56,7 +56,7 @@ input{width:100%;background:transparent;border:0;border-bottom:2px solid #d81b78
 #cl button{position:absolute;width:62px;height:62px;border-radius:50%;border:0;background:#d81b78;color:#fff;font-size:30px;font-weight:700;box-shadow:0 4px 12px #0004}#bF{left:37px;top:0}#bP{left:0;bottom:0}#bT{right:0;bottom:0}
 #dots{text-align:center;font-size:16px;padding:4px;color:#d81b78}
 #dock{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid #d81b78;padding-top:6px}
-#dock button{aspect-ratio:1;margin:4px;border-radius:18px;background:#fff;border:2.5px solid #d81b78;color:#3a0a28;font-size:38px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#dock button{aspect-ratio:1;margin:8px;border-radius:18px;background:#fff;border:2.5px solid #d81b78;color:#3a0a28;font-size:38px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 #dock small{font-size:16px;font-weight:600}
 #dock .done{background:#1FD6B0;border-color:#0fa88a}
 /* modals */
@@ -92,8 +92,8 @@ small.hint{display:block;opacity:.6;font-size:17px;margin-top:8px}
 </div>
 
 <div class="scr" id="today">
- <div class="hd"><h1>Today</h1><div id="chip"></div></div><div id="date"></div>
- <div class="top"><div id="bar"><b>!</b><input id="barin" placeholder="Today's focus"></div>
+ <div class="hd"><div class="tl"><h1>Today</h1><span id="date"></span></div><div id="chip"></div></div>
+ <div class="top"><div id="bar"><b>!</b><div id="bx"><div id="rl"></div><input id="barin" placeholder="Today's focus"></div></div>
   <button id="ham">☰</button><div id="menu"></div></div>
  <div id="mid"><div id="gw"><div id="grid"></div>
   <div id="cl"><button id="bF">⚡</button><button id="bP">P</button><button id="bT">T</button><div id="grip">⋯</div></div></div>
@@ -113,7 +113,7 @@ const $=q=>document.querySelector(q);
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const N=19; // 4 rows of 4 + 3 icons on row 5; the 4th place is covered by the P/T/flash group
 const blank=()=>Array(N).fill(null);
-function def(){return{day:'',bar:'',pages:[blank()],pi:0,cp:null,col:'#F2D4E0',dock:{w:0,e:0,p:0,v:0},
+function def(){return{day:'',bar:'',pages:[blank()],pi:0,cp:null,rem:[],col:'#F2D4E0',dock:{w:0,e:0,p:0,v:0},
  l:{parking:[],sprint:[],flash:[],quest:[],awards:[],bubbles:[]},
  g:{name:'M',mo:'Good morning',af:'Good afternoon',ev:'Good evening',r:['Hello, not great.','Hi, I am ok.','Hi, I am good.'],end:"Don't forget your awareness. I love you."}}}
 let s=(()=>{let d=def();try{const o=JSON.parse(localStorage.getItem('wd'));if(o){if(o.slots){o.pages=[o.slots];delete o.slots}d=Object.assign(d,o);d.l=Object.assign(def().l,o.l)}}catch(e){}return d})();
@@ -163,7 +163,7 @@ function render(){
   if(t){d.className='tile'+(t.done?' done':'');d.innerHTML=(t.done?'<em>✓</em>':'')+`<span>${esc(t.t)}</span>`+(t.items.length?`<i>${t.items.length}</i>`:'');bind(d,i)}
   else{d.className='tile '+(i===plus?'plus':'ghost');if(i===plus)d.textContent='+';emptyBind(d,i,i===plus)}
   g.appendChild(d)});
- $('#dots').innerHTML=s.pages.map((_,k)=>`<span style="opacity:${k===s.pi?1:.3}">●</span>`).join(' ');dockR();ovl()}
+ $('#dots').innerHTML=s.pages.map((_,k)=>`<span style="opacity:${k===s.pi?1:.3}">●</span>`).join(' ');dockR();ovl();barR()}
 function mk(i){S()[i]={id:Date.now(),t:'',items:[],done:0};save();render();edit(i)}
 function emptyBind(d,i,isPlus){let tm=0,sx,sy;
  d.onpointerdown=e=>{sx=e.clientX;sy=e.clientY;tm=setTimeout(()=>{tm=0;navigator.vibrate&&navigator.vibrate(15);mk(i)},450)};
@@ -188,8 +188,17 @@ function confetti(el){const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=
   const a=Math.random()*Math.PI*2,d=60+Math.random()*90;
   p.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+70}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>p.remove()}}
 function ovl(){const c=$('#cl');if(!c)return;let hit=0;const ts=[...document.querySelectorAll('#grid .tile')].filter(t=>!t.classList.contains('ghost')&&!t.classList.contains('plus'));
- c.querySelectorAll('button').forEach(b=>{const r=b.getBoundingClientRect();ts.forEach(t=>{const q=t.getBoundingClientRect();if(r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top)hit=1})});c.style.opacity=hit?.3:1}
+ c.querySelectorAll('button').forEach(b=>{const r=b.getBoundingClientRect();ts.forEach(t=>{const q=t.getBoundingClientRect();if(r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top)hit=1})});c.style.opacity=(cdrag||(s.cp&&hit))?.3:1}
 function applyCol(){$('#today').style.background=s.col;document.querySelector('meta[name=theme-color]').content=s.col}
+let cdrag=0;
+const ymd=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function barR(){const t=ymd(),a=s.rem.filter(r=>r.d===t);$('#rl').innerHTML=a.map(r=>`<div>${esc(r.t)}</div>`).join('');$('#rl').onclick=remM}
+function remM(){openM(c=>{c.innerHTML='<h3>Reminders</h3><input id="rt" placeholder="Reminder…"><label>Date</label><input id="rd" type="date"><button class="btn" id="ra">Add</button><div id="li" style="margin-top:14px"></div>';
+ const rd=c.querySelector('#rd'),rt=c.querySelector('#rt');rd.value=ymd();
+ const L=()=>{const li=c.querySelector('#li');li.innerHTML='';s.rem.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);s.rem.forEach((r,n)=>{const e=document.createElement('div');e.className='row';
+  e.innerHTML=`<span>${esc(r.t)}<small class="hint">${new Date(r.d+'T00:00').toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'})}${r.d===ymd()?' · today':''}</small></span><u>✕</u>`;
+  e.querySelector('u').onclick=()=>{s.rem.splice(n,1);save();L()};li.appendChild(e)})};
+ c.querySelector('#ra').onclick=()=>{const t=rt.value.trim();if(!t||!rd.value)return;s.rem.push({t,d:rd.value});rt.value='';save();L()};L()})}
 function tap(i){const n=Date.now();if(lti===i&&n-lt<320){clearTimeout(tt);lt=0;edit(i);return}lt=n;lti=i;tt=setTimeout(()=>toggle(i),320)}
 function bind(d,i){let tm,on=0,sx,sy,gh;
  const mv=e=>{gh.style.left=e.clientX-gh.offsetWidth/2+'px';gh.style.top=e.clientY-gh.offsetHeight/2+'px'};
@@ -206,9 +215,9 @@ function drop(i,j){if(i===j)return;const P=S(),a=P[i],b=P[j];
 
 /* P / T / flash group: movable, floats over icons */
 function place(){const c=$('#cl'),w=$('#gw');if(s.cp){c.style.left=Math.max(0,Math.min(s.cp.x,w.clientWidth-c.offsetWidth))+'px';c.style.top=Math.max(0,Math.min(s.cp.y,w.clientHeight-c.offsetHeight))+'px';c.style.right=c.style.bottom='auto'}ovl()}
-$('#grip').onpointerdown=e=>{const gr=$('#grip'),c=$('#cl'),w=$('#gw').getBoundingClientRect(),r=c.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top;dragging=1;gr.setPointerCapture(e.pointerId);
+$('#grip').onpointerdown=e=>{const gr=$('#grip'),c=$('#cl'),w=$('#gw').getBoundingClientRect(),r=c.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top;dragging=1;cdrag=1;gr.setPointerCapture(e.pointerId);
  gr.onpointermove=ev=>{s.cp={x:ev.clientX-ox-w.left,y:ev.clientY-oy-w.top};place()};
- gr.onpointerup=()=>{gr.onpointermove=gr.onpointerup=null;setTimeout(()=>dragging=0);save()}};
+ gr.onpointerup=()=>{gr.onpointermove=gr.onpointerup=null;setTimeout(()=>dragging=0);cdrag=0;ovl();save()}};
 $('#bP').onclick=()=>listM('parking','🅿 Parking · brain dump',1);$('#bT').onclick=timerM;$('#bF').onclick=flash;
 
 /* modals */
@@ -280,7 +289,7 @@ function colM(){openM(c=>{c.innerHTML='<h3>Colour</h3><div class="tb" style="fle
  [['Cradle pink','#F2D4E0'],['Light orange','#FFE0B8'],['Light blue','#CFE8FF'],['Light green','#D5F2D0']].forEach(([n,v])=>{const b=document.createElement('button');b.className='tbub';b.style.cssText=`background:${v};border:3px solid #d81b78;width:96px;height:96px;font-size:17px`;b.textContent=n;b.onclick=()=>{s.col=v;save();applyCol()};c.querySelector('.tb').appendChild(b)})})}
 function appM(){openM(c=>{c.innerHTML='<h3>Use it like an app</h3><p>iPhone (Safari): Share → Add to Home Screen.</p><p>Android (Chrome): ⋮ menu → Add to Home screen / Install app.</p><p>It then opens full-screen, like any other app.</p>'})}
 
-[['Parking',()=>listM('parking','🅿 Parking · brain dump',1)],['Sprint',()=>listM('sprint','Sprint',1)],['⚡',()=>listM('flash','⚡ list')],
+[['Reminders',remM],['Parking',()=>listM('parking','🅿 Parking · brain dump',1)],['Sprint',()=>listM('sprint','Sprint',1)],['⚡',()=>listM('flash','⚡ list')],
  ['Awards',()=>listM('awards','Awards')],['Greetings',gM],
  ['Photo',()=>$('#file').click()],['Colour',colM],['Use it like an app',appM]].forEach(([n,f])=>{
  const d=document.createElement('div');d.textContent=n;d.onclick=()=>{$('#menu').classList.remove('on');f()};$('#menu').appendChild(d)});
